@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="855" height="207" viewBox="0 0 855 207" role="img" aria-labelledby="t d">
-<title id="t">Contribution activity</title><desc id="d">Contribution heatmap from 2025-12-07 to 2026-12-12; 590 contributions in the last 365 days</desc>
+<title id="t">Contribution activity</title><desc id="d">Contribution heatmap from 2025-12-07 to 2026-12-12; 591 contributions in the last 365 days</desc>
 <style>
   text { font-family: -apple-system, 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; }
   .title { font-size: 18px; font-weight: 600; fill: #22d3ee; }
@@ -9,7 +9,7 @@
 </style>
 <rect x="0.5" y="0.5" width="854" height="206" rx="10" fill="#0b0d12" stroke="#1e293b"/>
 <text x="25" y="34" class="title">Contribution Activity</text>
-<text x="830" y="34" class="label" text-anchor="end"><tspan class="value">590</tspan> contributions in the last 12 months</text>
+<text x="830" y="34" class="label" text-anchor="end"><tspan class="value">591</tspan> contributions in the last 12 months</text>
 <text x="40" y="50" class="muted">Dec</text>
 <rect x="40" y="58" width="12" height="12" rx="2.5" fill="#161b22"><title>2025-12-07: 0 contributions</title></rect>
 <rect x="40" y="73" width="12" height="12" rx="2.5" fill="#161b22"><title>2025-12-08: 0 contributions</title></rect>
@@ -392,7 +392,7 @@
 <rect x="820" y="103" width="12" height="12" rx="2.5" fill="#0e4a5a"><title>2026-12-09: 2 contributions</title></rect>
 <rect x="820" y="118" width="12" height="12" rx="2.5" fill="#161b22"><title>2026-12-10: 0 contributions</title></rect>
 <rect x="820" y="133" width="12" height="12" rx="2.5" fill="#0e4a5a"><title>2026-12-11: 2 contributions</title></rect>
-<rect x="820" y="148" width="12" height="12" rx="2.5" fill="#0e7490"><title>2026-12-12: 5 contributions</title></rect>
+<rect x="820" y="148" width="12" height="12" rx="2.5" fill="#0e7490"><title>2026-12-12: 6 contributions</title></rect>
 <text x="32" y="83" class="muted" text-anchor="end">Mon</text>
 <text x="32" y="113" class="muted" text-anchor="end">Wed</text>
 <text x="32" y="143" class="muted" text-anchor="end">Fri</text>
