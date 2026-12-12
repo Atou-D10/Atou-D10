@@ -126,34 +126,28 @@ class AtouDiagne:
 ## <samp>03</samp> &nbsp;GitHub Statistics
 
 <!--
-  Fallback if a public instance is down or rate-limited:
-  - github-readme-stats: deploy your own copy on Vercel (one click from the project's README),
-    add a GitHub PAT as the PAT_1 environment variable in Vercel (never in this repo),
-    then replace "github-readme-stats.vercel.app" with your deployment's domain.
-  - github-readme-activity-graph's public instance currently answers HTTP 402, so the
-    contribution chart below uses github-profile-summary-cards instead.
-  GitHub also shows its own contribution calendar right under this README.
+  These cards are SVG files generated in this repository by scripts/generate_stats.py,
+  from the official GitHub GraphQL API. The workflow .github/workflows/update-stats.yml
+  refreshes them every day (and can be run by hand from the Actions tab).
+  No third-party image service, so no external cache or rate limit applies.
 -->
 
 <p align="center">
-  <img height="170" src="https://github-readme-stats.vercel.app/api?username=Atou-D10&show_icons=true&hide_rank=true&disable_animations=true&bg_color=0b0d12&title_color=22d3ee&icon_color=22d3ee&text_color=c9d1d9&ring_color=22d3ee&border_color=1e293b&border_radius=10" alt="GitHub stats for Atou-D10">
-  <img height="170" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Atou-D10&layout=compact&langs_count=8&disable_animations=true&bg_color=0b0d12&title_color=22d3ee&text_color=c9d1d9&border_color=1e293b&border_radius=10" alt="Most used languages in Atou-D10's public repositories">
+  <img height="170" src="assets/stats/stats.svg" alt="GitHub stats for Atou-D10: contributions, commits, pull requests, issues, repositories and stars">
+  <img height="170" src="assets/stats/languages.svg" alt="Most used languages in Atou-D10's public repositories">
 </p>
 
 <p align="center">
-  <img src="https://streak-stats.demolab.com?user=Atou-D10&background=0b0d12&border=1e293b&border_radius=10&ring=22d3ee&fire=22d3ee&currStreakLabel=22d3ee&sideLabels=c9d1d9&currStreakNum=e6edf3&sideNums=e6edf3&dates=8b949e&stroke=1e293b" alt="Contribution streak for Atou-D10">
+  <img src="assets/stats/streak.svg" alt="Total contributions, current streak and longest streak for Atou-D10">
 </p>
 
 <p align="center">
-  <img width="100%" src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=Atou-D10&theme=nord_dark" alt="Contribution activity for Atou-D10">
+  <img width="100%" src="assets/stats/contributions.svg" alt="Contribution heatmap for Atou-D10 over the last 12 months">
 </p>
 
 <p align="center">
-  <sub>These cards are generated live from public GitHub data by open-source third-party services
-  (<a href="https://github.com/anuraghazra/github-readme-stats">github-readme-stats</a>,
-  <a href="https://github.com/DenverCoder1/github-readme-streak-stats">github-readme-streak-stats</a>,
-  <a href="https://github.com/vn7n24fzkq/github-profile-summary-cards">github-profile-summary-cards</a>).
-  They are not official GitHub figures, and language shares reflect code volume, where notebooks weigh heavily.</sub>
+  <sub>Generated daily from the GitHub API by a <a href="https://github.com/Atou-D10/Atou-D10/actions/workflows/update-stats.yml">GitHub Actions workflow</a> in this repository.
+  Language shares reflect code size, where notebooks weigh heavily.</sub>
 </p>
 
 <br>
