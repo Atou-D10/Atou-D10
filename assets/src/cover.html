@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=JetBrains+Mono:wght@400;500;600&display=block" rel="stylesheet">
+<style>
+  html,body{margin:0;padding:0;background:#0b0d12}
+  svg{display:block}
+  text{font-family:'JetBrains Mono',monospace}
+</style></head>
+<body>
+<svg id="s" width="800" height="400" viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#22d3ee" stop-opacity="0.16"/>
+      <stop offset="0.6" stop-color="#0891b2" stop-opacity="0.04"/>
+      <stop offset="1" stop-color="#0b0d12" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.9" fill="#e8eaf0" fill-opacity="0.07"/>
+    </pattern>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#22d3ee" fill-opacity="0.8"/>
+    </marker>
+    <linearGradient id="road" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#13161e" stop-opacity="0.2"/>
+      <stop offset="1" stop-color="#13161e" stop-opacity="1"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="400" fill="#0b0d12"/>
+  <rect width="800" height="400" fill="url(#dots)"/>
+  <circle cx="520" cy="200" r="380" fill="url(#glow)"/>
+  <rect x="0.5" y="0.5" width="799" height="399" rx="0" fill="none" stroke="#22d3ee" stroke-opacity="0.18"/>
+  <g id="c"></g>
+</svg>
+<script>
+const NS = "http://www.w3.org/2000/svg";
+const g = document.getElementById("c");
+const add = (t, a, txt) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (txt != null) e.textContent = txt; g.appendChild(e); return e; };
+const C = "#22d3ee", MUTED = "#8c94a8", FG = "#e8eaf0", DIM = "#5d6577", PANEL = "#13161e";
+const tag = (n, t) => { add("text", {x: 32, y: 44, "font-size": 13, fill: C, "letter-spacing": 1.5}, n); add("text", {x: 62, y: 44, "font-size": 13, fill: MUTED, "letter-spacing": 1.5}, t); };
+const box = (x, y, w, h, label, sub, hot) => {
+  add("rect", {x, y, width: w, height: h, rx: 10, fill: hot ? "#0f1d24" : PANEL, stroke: C, "stroke-opacity": hot ? 0.9 : 0.35, "stroke-width": hot ? 1.6 : 1, filter: hot ? "url(#soft)" : ""});
+  add("text", {x: x + w / 2, y: y + (sub ? h / 2 - 2 : h / 2 + 5), "text-anchor": "middle", "font-size": 14, fill: hot ? C : FG, "font-weight": 500}, label);
+  if (sub) add("text", {x: x + w / 2, y: y + h / 2 + 17, "text-anchor": "middle", "font-size": 11, fill: MUTED}, sub);
+};
+const arrow = (x1, y1, x2, y2, dashed) => add("path", {d: `M${x1} ${y1} L${x2} ${y2}`, stroke: C, "stroke-opacity": 0.6, "stroke-width": 1.3, fill: "none", "marker-end": "url(#arr)", "stroke-dasharray": dashed ? "4 4" : ""});
+const pill = (x, y, txt) => { const w = txt.length * 7.9 + 24; add("rect", {x, y, width: w, height: 28, rx: 14, fill: "#0f1d24", stroke: C, "stroke-opacity": 0.5}); add("text", {x: x + w / 2, y: y + 18.5, "text-anchor": "middle", "font-size": 12.5, fill: C}, txt); };
+
+const which = location.hash.slice(1) || "traffic";
+
+if (which === "traffic") {
+  tag("01", "/ computer vision");
+  add("text", {x: 768, y: 44, "text-anchor": "end", "font-size": 12, fill: MUTED}, "YOLO11 → ByteTrack → line crossing");
+  // road in perspective
+  add("path", {d: "M330 80 L410 80 L580 400 L40 400 Z", fill: "url(#road)"});
+  add("path", {d: "M330 80 L40 400 M410 80 L580 400", stroke: DIM, "stroke-width": 1.5});
+  for (let i = 0; i < 9; i++) { const t0 = i / 9, t1 = t0 + 0.05; const y = t => 80 + t * 320, x = t => 370 - t * 60; add("path", {d: `M${x(t0)} ${y(t0)} L${x(t1)} ${y(t1)}`, stroke: DIM, "stroke-opacity": 0.6, "stroke-width": 1 + t0 * 3}); }
+  // counting line (no filter: a zero-height bbox would hide it)
+  add("path", {d: "M70 288 L548 288", stroke: C, "stroke-opacity": 0.25, "stroke-width": 6});
+  add("path", {d: "M70 288 L548 288", stroke: C, "stroke-width": 2, "stroke-dasharray": "8 6"});
+  add("text", {x: 548, y: 306, "text-anchor": "end", "font-size": 11, fill: C}, "counting line");
+  const det = (x, y, w, h, lbl, hot) => {
+    add("rect", {x, y, width: w, height: h, rx: 3, fill: C, "fill-opacity": hot ? 0.10 : 0.04, stroke: C, "stroke-width": hot ? 1.8 : 1.2, "stroke-opacity": hot ? 1 : 0.7});
+    const tw = lbl.length * 6.8 + 10;
+    add("rect", {x, y: y - 18, width: tw, height: 18, rx: 2, fill: C, "fill-opacity": hot ? 0.95 : 0.7});
+    add("text", {x: x + 5, y: y - 5, "font-size": 11, fill: "#0b0d12", "font-weight": 600}, lbl);
+  };
+  det(130, 262, 124, 80, "car #12 0.91", true);
+  det(296, 150, 70, 52, "bus #3 0.88");
+  det(392, 214, 40, 56, "moto #7 0.84");
+  det(384, 100, 36, 28, "car #15");
+  det(500, 236, 22, 44, "person #9");
+  // counter panel
+  add("rect", {x: 600, y: 90, width: 168, height: 220, rx: 12, fill: PANEL, stroke: C, "stroke-opacity": 0.3});
+  add("text", {x: 618, y: 118, "font-size": 11, fill: MUTED}, "auto count · 1 min");
+  const rows = [["car", 65], ["moto", 18], ["bus", 3], ["person", 6]];
+  rows.forEach(([k, v], i) => {
+    const y = 152 + i * 40;
+    add("text", {x: 618, y, "font-size": 14, fill: FG}, k);
+    add("text", {x: 750, y, "font-size": 18, fill: C, "text-anchor": "end", "font-weight": 600}, String(v));
+    add("rect", {x: 618, y: y + 9, width: 132, height: 3, rx: 1.5, fill: DIM, "fill-opacity": 0.4});
+    add("rect", {x: 618, y: y + 9, width: Math.max(4, 132 * v / 65), height: 3, rx: 1.5, fill: C});
+  });
+  add("text", {x: 684, y: 340, "text-anchor": "middle", "font-size": 11, fill: DIM}, "measured on a 1-min sample");
+}
+
+if (which === "churn") {
+  tag("02", "/ machine learning");
+  const X0 = 90, Y0 = 350, W = 300, H = 270;
+  add("rect", {x: X0, y: Y0 - H, width: W, height: H, fill: PANEL, "fill-opacity": 0.6, stroke: DIM, "stroke-opacity": 0.6});
+  for (let i = 1; i < 4; i++) { add("path", {d: `M${X0 + i * W / 4} ${Y0} V${Y0 - H}`, stroke: DIM, "stroke-opacity": 0.25}); add("path", {d: `M${X0} ${Y0 - i * H / 4} H${X0 + W}`, stroke: DIM, "stroke-opacity": 0.25}); }
+  add("path", {d: `M${X0} ${Y0} L${X0 + W} ${Y0 - H}`, stroke: DIM, "stroke-dasharray": "5 5"});
+  // illustrative ROC shapes (not the real curve points)
+  const curve = (k) => { let d = ""; for (let i = 0; i <= 60; i++) { const f = i / 60, t = 1 - Math.pow(1 - f, k); d += (i ? "L" : "M") + (X0 + f * W).toFixed(1) + " " + (Y0 - t * H).toFixed(1); } return d; };
+  add("path", {d: curve(3.2), stroke: MUTED, "stroke-width": 1.6, fill: "none", "stroke-opacity": 0.8});
+  add("path", {d: curve(3.6), stroke: C, "stroke-width": 2.4, fill: "none", filter: "url(#soft)"});
+  add("text", {x: X0 + W / 2, y: Y0 + 26, "text-anchor": "middle", "font-size": 11, fill: MUTED}, "false positive rate");
+  add("text", {x: X0 - 18, y: Y0 - H / 2, "text-anchor": "middle", "font-size": 11, fill: MUTED, transform: `rotate(-90 ${X0 - 18} ${Y0 - H / 2})`}, "true positive rate");
+  // metrics panel
+  const px = 450;
+  add("text", {x: px, y: 112, "font-size": 12, fill: MUTED}, "test set · 1,409 customers");
+  add("rect", {x: px, y: 130, width: 4, height: 54, rx: 2, fill: C});
+  add("text", {x: px + 18, y: 152, "font-size": 13, fill: FG}, "XGBoost (tuned)");
+  add("text", {x: px + 18, y: 180, "font-size": 24, fill: C, "font-weight": 600}, "0.855");
+  add("text", {x: px + 96, y: 180, "font-size": 12, fill: MUTED}, "ROC-AUC");
+  add("rect", {x: px, y: 206, width: 4, height: 54, rx: 2, fill: MUTED});
+  add("text", {x: px + 18, y: 228, "font-size": 13, fill: FG}, "Logistic regression");
+  add("text", {x: px + 18, y: 256, "font-size": 24, fill: FG, "font-weight": 600}, "0.849");
+  add("text", {x: px + 96, y: 256, "font-size": 12, fill: MUTED}, "ROC-AUC");
+  add("text", {x: px, y: 306, "font-size": 12, fill: MUTED}, "IBM Telco · 7,043 customers");
+  add("text", {x: px, y: 326, "font-size": 12, fill: MUTED}, "26.5% churn · 5-fold CV");
+  add("text", {x: 768, y: 372, "text-anchor": "end", "font-size": 11, fill: DIM}, "curves are illustrative");
+}
+
+if (which === "agent") {
+  tag("03", "/ ai agents");
+  box(36, 168, 120, 64, "email", "viewing request");
+  arrow(158, 200, 214, 200);
+  box(218, 150, 170, 100, "ReAct agent", "LangGraph · Groq", true);
+  // tools
+  box(452, 72, 150, 56, "catalogue", "MCP server");
+  box(452, 172, 150, 56, "calendar", "free slots");
+  box(452, 272, 150, 56, "gmail", "draft reply");
+  arrow(390, 180, 448, 106, true); arrow(390, 200, 448, 200, true); arrow(390, 220, 448, 294, true);
+  // approval
+  add("path", {d: "M604 300 C 650 300, 660 270, 676 250", stroke: C, "stroke-opacity": 0.6, fill: "none", "stroke-width": 1.3, "marker-end": "url(#arr)"});
+  box(640, 170, 128, 72, "human", "approval", true);
+  add("text", {x: 704, y: 160, "text-anchor": "middle", "font-size": 11, fill: MUTED}, "interrupt()");
+  pill(36, 340, "15/15 test emails handled");
+  add("text", {x: 768, y: 372, "text-anchor": "end", "font-size": 11, fill: MUTED}, "nothing sent without approval");
+}
+
+if (which === "rag") {
+  tag("04", "/ llm · rag");
+  // documents
+  for (let i = 0; i < 3; i++) add("rect", {x: 40 + i * 8, y: 130 + i * 8, width: 92, height: 120, rx: 6, fill: PANEL, stroke: C, "stroke-opacity": 0.25 + i * 0.15});
+  for (let i = 0; i < 6; i++) add("rect", {x: 68, y: 170 + i * 14, width: 50 - (i % 3) * 10, height: 4, rx: 2, fill: MUTED, "fill-opacity": 0.5});
+  add("text", {x: 98, y: 290, "text-anchor": "middle", "font-size": 12, fill: FG}, "Labour Code");
+  add("text", {x: 98, y: 308, "text-anchor": "middle", "font-size": 11, fill: MUTED}, "462 articles");
+  arrow(150, 200, 196, 200);
+  // chunks -> vectors
+  for (let i = 0; i < 4; i++) add("rect", {x: 202, y: 140 + i * 32, width: 70, height: 22, rx: 4, fill: PANEL, stroke: C, "stroke-opacity": 0.45});
+  add("text", {x: 237, y: 292, "text-anchor": "middle", "font-size": 11, fill: MUTED}, "1 chunk / article");
+  arrow(282, 200, 326, 200);
+  // vector store
+  add("ellipse", {cx: 390, cy: 150, rx: 56, ry: 14, fill: "#0f1d24", stroke: C, "stroke-opacity": 0.8});
+  add("path", {d: "M334 150 V246 A56 14 0 0 0 446 246 V150", fill: "#0f1d24", stroke: C, "stroke-opacity": 0.8});
+  add("path", {d: "M334 182 A56 14 0 0 0 446 182 M334 214 A56 14 0 0 0 446 214", fill: "none", stroke: C, "stroke-opacity": 0.3});
+  add("text", {x: 390, y: 290, "text-anchor": "middle", "font-size": 12, fill: FG}, "ChromaDB");
+  add("text", {x: 390, y: 308, "text-anchor": "middle", "font-size": 11, fill: MUTED}, "embeddings");
+  arrow(452, 200, 500, 200);
+  box(504, 164, 110, 72, "LLM", "Groq", true);
+  arrow(616, 200, 656, 200);
+  // answer
+  add("rect", {x: 660, y: 132, width: 112, height: 136, rx: 10, fill: PANEL, stroke: C, "stroke-opacity": 0.35});
+  for (let i = 0; i < 4; i++) add("rect", {x: 676, y: 156 + i * 16, width: 80 - (i % 2) * 22, height: 4, rx: 2, fill: FG, "fill-opacity": 0.5});
+  add("rect", {x: 676, y: 230, width: 64, height: 18, rx: 9, fill: C, "fill-opacity": 0.15, stroke: C, "stroke-opacity": 0.7});
+  add("text", {x: 708, y: 243, "text-anchor": "middle", "font-size": 10, fill: C}, "art. ref");
+  add("text", {x: 716, y: 290, "text-anchor": "middle", "font-size": 12, fill: FG}, "answer");
+  add("text", {x: 716, y: 308, "text-anchor": "middle", "font-size": 11, fill: MUTED}, "+ citations");
+  pill(36, 340, "answers cite the articles used");
+}
+</script>
+</body></html>
