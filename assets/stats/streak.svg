@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="495" height="195" viewBox="0 0 495 195" role="img" aria-labelledby="t d">
-<title id="t">Contribution streaks</title><desc id="d">Total contributions: 676; current streak: 2 days; longest streak: 8 days</desc>
+<title id="t">Contribution streaks</title><desc id="d">Total contributions: 676; current streak: 0 days; longest streak: 8 days</desc>
 <style>
   text { font-family: -apple-system, 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; }
   .title { font-size: 18px; font-weight: 600; fill: #22d3ee; }
@@ -12,9 +12,9 @@
 <text x="82" y="130" text-anchor="middle" class="label">Total Contributions</text>
 <text x="82" y="152" text-anchor="middle" class="muted">Jun 28, 2025 – Present</text>
 <circle cx="247" cy="88" r="40" fill="none" stroke="#22d3ee" stroke-width="5"/>
-<text x="247" y="99" text-anchor="middle" style="font-size:30px;font-weight:700;fill:#e6edf3">2</text>
+<text x="247" y="99" text-anchor="middle" style="font-size:30px;font-weight:700;fill:#e6edf3">0</text>
 <text x="247" y="152" text-anchor="middle" style="font-size:14px;font-weight:700;fill:#22d3ee">Current Streak</text>
-<text x="247" y="173" text-anchor="middle" class="muted">Dec 11 – Dec 12</text>
+<text x="247" y="173" text-anchor="middle" class="muted">No streak yet</text>
 <text x="412" y="99" text-anchor="middle" style="font-size:28px;font-weight:700;fill:#e6edf3">8</text>
 <text x="412" y="130" text-anchor="middle" class="label">Longest Streak</text>
 <text x="412" y="152" text-anchor="middle" class="muted">Aug 19 – Aug 26</text>
